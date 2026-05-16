@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WRISTED — From pocket to wrist. Bracelets pour la Royal Pop.</title>
+<meta name="description" content="Bracelets en silicone premium pensés pour celles et ceux qui veulent porter leur AP×Swatch Royal Pop au poignet. Lancement imminent — rejoignez la waitlist." />
+<meta property="og:title" content="WRISTED — From pocket to wrist" />
+<meta property="og:description" content="Bracelets compatibles avec la Royal Pop. Lancement imminent." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0a0a0a;
+  --paper: #f5f1ea;
+  --acid: #d4ff00;
+  --blood: #ff2d1f;
+  --ash: #8a8a85;
+  --line: rgba(10,10,10,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* === TOPBAR === */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: rgba(245, 241, 234, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  font-style: italic;
+}
+
+.logo span { color: var(--blood); }
+
+.topbar nav {
+  display: flex;
+  gap: 28px;
+}
+
+.topbar nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  position: relative;
+  padding: 4px 0;
+}
+
+.topbar nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width 0.3s ease;
+}
+
+.topbar nav a:hover::after { width: 100%; }
+
+.cta-mini {
+  background: var(--ink);
+  color: var(--paper) !important;
+  padding: 8px 14px !important;
+  border-radius: 999px;
+}
+
+.cta-mini::after { display: none; }
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  padding: 120px 32px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+}
+
+.hero-left { position: relative; z-index: 2; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+
+.hero-tag .dot {
+  width: 8px; height: 8px;
+  background: var(--blood);
+  border-radius: 50%;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.75); }
+}
+
+.hero h1 {
+  font-size: clamp(56px, 9vw, 140px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+
+.hero h1 .italic { font-style: italic; font-weight: 400; color: var(--blood); }
+.hero h1 .underline { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+
+.hero-sub {
+  font-size: 20px;
+  line-height: 1.45;
+  max-width: 460px;
+  margin-bottom: 40px;
+  color: #2a2a2a;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: var(--blood);
+  border-color: var(--blood);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* === HERO VISUAL === */
+.hero-right {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+}
+
+.watch-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-bg {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  background: var(--acid);
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.05); }
+}
+
+.watch-photo {
+  position: relative;
+  z-index: 2;
+  max-width: 110%;
+  width: 110%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(20px 20px 40px rgba(10,10,10,0.25));
+  animation: floatPhoto 6s ease-in-out infinite;
+}
+
+@keyframes floatPhoto {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(0deg); }
+}
+
+.concept-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #888;
+  opacity: 0.6;
+}
+
+.side-label {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.side-label::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--ink);
+}
+
+.side-label.top-right { top: 60px; right: 0; }
+.side-label.bot-left { bottom: 40px; left: 0; }
+
+/* === MARQUEE === */
+.marquee {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 24px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: scroll 30s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 48px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.marquee-item::after {
+  content: '✦';
+  color: var(--acid);
+  font-style: normal;
+  font-weight: 400;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* === PROBLEM === */
+.problem {
+  padding: 120px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.problem-text h2 {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+}
+
+.problem-text h2 .strike { text-decoration: line-through; text-decoration-color: var(--blood); color: var(--ash); }
+
+.problem-text p {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #2a2a2a;
+}
+
+.problem-text p:last-child {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.problem-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comparison {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #fff;
+  border: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.comp-half {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  min-height: 100%;
+}
+
+.comp-top {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comp-half + .comp-half {
+  border-left: 2px solid var(--ink);
+  background: var(--acid);
+}
+
+.comp-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.comp-title {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.comp-img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.comp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: 280px;
+}
+
+.comp-half:first-child .comp-img {
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+}
+
+/* === HOW IT WORKS === */
+.how {
+  padding: 120px 32px;
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.how-header {
+  max-width: 1280px;
+  margin: 0 auto 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.how h2 {
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  max-width: 700px;
+}
+
+.how h2 em { color: var(--acid); font-style: italic; }
+
+.how-intro {
+  max-width: 320px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #c4c4c4;
+}
+
+.steps {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.step {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 32px;
+  position: relative;
+}
+
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--acid);
+  margin-bottom: 24px;
+}
+
+.step h3 {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.step p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c4c4c4;
+}
+
+/* === COLORS === */
+.colors {
+  padding: 120px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.colors-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.colors h2 {
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.colors h2 em { font-style: italic; }
+
+.colors-sub {
+  font-size: 17px;
+  color: #555;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.swatch {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.swatch:hover { transform: scale(1.08) rotate(8deg); }
+
+.swatch-label {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease, bottom 0.3s ease;
+}
+
+.swatch:hover .swatch-label {
+  opacity: 1;
+  bottom: -32px;
+}
+
+/* === PRODUCT === */
+.product {
+  padding: 120px 32px;
+  background: var(--paper);
+}
+
+.product-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.product-visual {
+  aspect-ratio: 4/5;
+  background: var(--blood);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+}
+
+.product-visual .price-tag {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: var(--paper);
+  padding: 16px 22px;
+  border: 2px solid var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  z-index: 3;
+  transform: rotate(4deg);
+}
+
+.product-visual .price-tag strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 32px;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+  color: var(--blood);
+}
+
+.product-visual .big-text {
+  position: absolute;
+  bottom: -20px;
+  left: -10px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(80px, 14vw, 200px);
+  line-height: 0.85;
+  color: rgba(245, 241, 234, 0.18);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.product-photo-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 40px;
+}
+
+.product-photo {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+  transform: rotate(-4deg);
+  transition: transform 0.4s ease;
+}
+
+.product-photo:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.product-info h2 {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.product-info h2 em { font-style: italic; color: var(--blood); }
+
+.product-meta {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-item .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #888;
+}
+
+.meta-item .value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.specs-list {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.specs-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.specs-list li span:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #555;
+}
+
+.specs-list li span:last-child {
+  font-weight: 600;
+}
+
+/* === WAITLIST === */
+.waitlist {
+  padding: 120px 32px;
+  background: var(--acid);
+  position: relative;
+  overflow: hidden;
+}
+
+.waitlist::before {
+  content: 'JOIN ✦ JOIN ✦ JOIN ✦ JOIN ✦ JOIN ✦ JOIN ✦ JOIN';
+  position: absolute;
+  top: 30px;
+  left: -50px;
+  right: -50px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 60px;
+  white-space: nowrap;
+  opacity: 0.15;
+  letter-spacing: -0.03em;
+}
+
+.waitlist-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.waitlist .tag {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 24px;
+}
+
+.waitlist h2 {
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.waitlist h2 em { font-style: italic; }
+
+.waitlist p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 40px;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.field input, .field select, .field textarea {
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: transform 0.15s ease;
+}
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.field textarea { resize: vertical; min-height: 90px; font-family: 'Fraunces', serif; font-size: 15px; }
+
+.btn-submit {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.btn-submit:hover {
+  background: var(--blood);
+  border-color: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.form-note {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.success.show { display: block; }
+
+.success h3 {
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.success p { font-size: 15px; line-height: 1.5; }
+
+.whatsapp-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 24px;
+  background: #25d366;
+  color: white !important;
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+}
+
+/* === FAQ === */
+.faq {
+  padding: 120px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq h2 {
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.faq h2 em { font-style: italic; color: var(--blood); }
+
+.faq-item {
+  border-top: 1px solid var(--ink);
+  padding: 28px 0;
+  cursor: pointer;
+}
+
+.faq-item:last-child { border-bottom: 1px solid var(--ink); }
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.faq-q .icon {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+.faq-item.open .faq-q .icon { transform: rotate(45deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-top: 16px;
+}
+
+/* === FOOTER === */
+footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 80px 32px 32px;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.footer-brand .logo {
+  color: var(--paper);
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.footer-brand p {
+  color: #999;
+  max-width: 320px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 20px;
+  color: var(--acid);
+}
+
+.footer-col a {
+  display: block;
+  color: #c4c4c4;
+  text-decoration: none;
+  padding: 6px 0;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover { color: var(--paper); }
+
+.disclaimer {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 20px;
+  margin-bottom: 40px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #999;
+  font-style: italic;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #888;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .topbar { padding: 14px 20px; }
+  .topbar nav { gap: 14px; }
+  .topbar nav a:not(.cta-mini) { display: none; }
+
+  .hero { grid-template-columns: 1fr; padding: 100px 20px 40px; gap: 40px; }
+  .hero-right { height: 50vh; min-height: 350px; }
+  .side-label { display: none; }
+
+  .problem { grid-template-columns: 1fr; gap: 40px; padding: 80px 20px; }
+
+  .how { padding: 80px 20px; }
+  .how-header { flex-direction: column; align-items: flex-start; margin-bottom: 50px; }
+  .steps { grid-template-columns: 1fr; gap: 30px; }
+
+  .colors { padding: 80px 20px; }
+  .swatches { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+  .product { padding: 80px 20px; }
+  .product-inner { grid-template-columns: 1fr; gap: 40px; }
+
+  .waitlist { padding: 80px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .faq { padding: 80px 20px; }
+  .faq-q { font-size: 18px; }
+
+  .marquee-item { font-size: 32px; gap: 40px; }
+
+  footer { padding: 60px 20px 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 30px; padding-bottom: 40px; margin-bottom: 30px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo">wristed<span>.</span></div>
+  <nav>
+    <a href="#how">Comment ça marche</a>
+    <a href="#colors">Couleurs</a>
+    <a href="#faq">FAQ</a>
+    <a href="#waitlist" class="cta-mini">Accès anticipé</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      <span class="mono">Pre-launch · Waitlist ouverte</span>
+    </div>
+    <h1>
+      De la <span class="italic">poche</span><br>
+      au <span class="underline">poignet.</span>
+    </h1>
+    <p class="hero-sub">
+      Bracelets en silicone premium pensés pour celles et ceux qui veulent porter leur Royal Pop comme une montre s'est toujours portée. Au poignet.
+    </p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn btn-primary">
+        Rejoindre la waitlist <span class="arrow">→</span>
+      </a>
+      <a href="#how" class="btn btn-ghost">
+        Comment ça marche
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="watch-stage">
+      <div class="watch-bg"></div>
+      <img class="watch-photo" src="images/wrist.png" alt="Royal Pop portée au poignet avec bracelet Wristed en silicone blanc" />
+    </div>
+    <div class="side-label top-right">Royal Pop · compatible</div>
+    <div class="side-label bot-left">100% silicone · 0% compromis</div>
+    <div class="concept-badge">concept render</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Porte-la comme tu veux</div>
+    <div class="marquee-item">De la poche au poignet</div>
+    <div class="marquee-item">10 couleurs. un seul drop.</div>
+    <div class="marquee-item">Fait pour la Royal Pop</div>
+    <div class="marquee-item">Porte-la comme tu veux</div>
+    <div class="marquee-item">De la poche au poignet</div>
+    <div class="marquee-item">10 couleurs. un seul drop.</div>
+    <div class="marquee-item">Fait pour la Royal Pop</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="problem-text">
+    <h2>
+      Une montre<br>
+      <span class="strike">de poche.</span><br>
+      Vraiment ?
+    </h2>
+    <p>
+      La Royal Pop est extraordinaire. Le design, le mouvement mécanique, l'hommage aux années 80. Mais soyons honnêtes : en 2026, qui a vraiment encore une poche pour une montre de poche ?
+    </p>
+    <p>
+      La lanière en cuir est superbe. Au cou ou accrochée à un sac, elle fonctionne. Mais pour la porter tous les jours, au poignet, il faut autre chose.
+    </p>
+    <p>
+      → Il faut un bracelet. Il faut Wristed.
+    </p>
+  </div>
+  <div class="problem-visual">
+    <div class="comparison">
+      <div class="comp-half">
+        <div class="comp-top">
+          <div class="comp-label">Stock</div>
+          <div class="comp-title">Lanière<br>en cuir</div>
+        </div>
+        <div class="comp-img-wrap">
+          <img src="images/laccio.png" alt="Royal Pop avec sa lanière d'origine au cou" class="comp-img" />
+        </div>
+        <div class="comp-label">→ Cou / sac</div>
+      </div>
+      <div class="comp-half">
+        <div class="comp-top">
+          <div class="comp-label">Wristed</div>
+          <div class="comp-title">Bracelet<br>silicone</div>
+        </div>
+        <div class="comp-img-wrap">
+          <img src="images/wrist.png" alt="Royal Pop au poignet avec bracelet Wristed en silicone blanc" class="comp-img" />
+        </div>
+        <div class="comp-label">→ Poignet, tous les jours</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header">
+    <h2>Trois étapes.<br>Trente <em>secondes.</em></h2>
+    <p class="how-intro">Aucun outil. Aucune modification permanente. Tout est réversible à tout moment : remets la lanière et tu retrouves la montre d'origine.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Retire la lanière</h3>
+      <p>Décroche délicatement la lanière en cuir d'origine du système de fixation de la Royal Pop. Garde-la précieusement — tu la remettras peut-être pour les grandes occasions.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Clipse ton Wristed</h3>
+      <p>Notre système de fixation s'insère au même endroit que la lanière d'origine. Clic — c'est fait. Aucune vis, aucune colle, aucune rayure.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Porte-la. Partout.</h3>
+      <p>Douche, piscine, salle de sport, bureau, dîner. Le silicone médical résiste à tout. Tu rinces à l'eau, tu sèches, tu repars.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="colors" id="colors">
+  <div class="colors-header">
+    <h2>Dix couleurs.<br>Un seul <em>drop.</em></h2>
+    <p class="colors-sub">Palette inspirée des Swatch Pop des années 80. Saturées, audacieuses, sans compromis. Édition limitée au lancement.</p>
+  </div>
+  <div class="swatches">
+    <div class="swatch" style="background:#ff2d1f"><span class="swatch-label">Lava Red</span></div>
+    <div class="swatch" style="background:#d4ff00"><span class="swatch-label">Acid Yellow</span></div>
+    <div class="swatch" style="background:#00b3ff"><span class="swatch-label">Electric Blue</span></div>
+    <div class="swatch" style="background:#ff5fb5"><span class="swatch-label">Shock Pink</span></div>
+    <div class="swatch" style="background:#00d68f"><span class="swatch-label">Mint</span></div>
+    <div class="swatch" style="background:#ff8a00"><span class="swatch-label">Sunset</span></div>
+    <div class="swatch" style="background:#b366ff"><span class="swatch-label">Ultra Violet</span></div>
+    <div class="swatch" style="background:#0a0a0a"><span class="swatch-label">Jet Black</span></div>
+    <div class="swatch" style="background:#f5f1ea; border:2px solid #0a0a0a"><span class="swatch-label">Bone</span></div>
+    <div class="swatch" style="background:#1a3a5c"><span class="swatch-label">Navy Deep</span></div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product">
+  <div class="product-inner">
+    <div class="product-visual">
+      <div class="big-text">WRISTED</div>
+      <div class="price-tag">
+        Dès
+        <strong>€59</strong>
+      </div>
+      <div class="product-photo-wrap">
+        <img src="images/wrist.png" alt="Royal Pop au poignet avec bracelet Wristed" class="product-photo" />
+      </div>
+    </div>
+    <div class="product-info">
+      <h2>Le bracelet.<br><em>Pour celles et ceux qui savent.</em></h2>
+      <div class="product-meta">
+        <div class="meta-item">
+          <span class="label">Matériau</span>
+          <span class="value">Silicone FDA</span>
+        </div>
+        <div class="meta-item">
+          <span class="label">Boucle</span>
+          <span class="value">Acier 316L</span>
+        </div>
+        <div class="meta-item">
+          <span class="label">Tailles</span>
+          <span class="value">S / M / L</span>
+        </div>
+      </div>
+      <ul class="specs-list">
+        <li><span>Compatibilité</span><span>Royal Pop Lépine + Savonnette</span></li>
+        <li><span>Installation</span><span>Sans outil · 30 sec</span></li>
+        <li><span>Étanchéité</span><span>10 ATM</span></li>
+        <li><span>Hypoallergénique</span><span>Oui, certifié</span></li>
+        <li><span>Livraison</span><span>Monde entier</span></li>
+        <li><span>Prix</span><span>€59 — €89</span></li>
+      </ul>
+      <a href="#waitlist" class="btn btn-primary">Réserver via waitlist <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div class="waitlist-inner">
+    <div class="tag">Lancement limité · Pas de spam</div>
+    <h2>Réserve-le<br><em>avant tout le monde.</em></h2>
+    <p>Nous finalisons la production du premier drop. Rejoins la waitlist : on te contacte directement par WhatsApp avec la couleur disponible et le lien pour acheter. Places limitées au lancement.</p>
+
+    <form class="form" id="waitlistForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Prénom</label>
+          <input type="text" id="name" name="name" required placeholder="Léa" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="lea@example.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="whatsapp">WhatsApp (avec indicatif)</label>
+          <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+33 6 12 34 56 78" />
+        </div>
+        <div class="field">
+          <label for="color">Couleur préférée</label>
+          <select id="color" name="color" required>
+            <option value="">Choisis une couleur...</option>
+            <option>Lava Red</option>
+            <option>Acid Yellow</option>
+            <option>Electric Blue</option>
+            <option>Shock Pink</option>
+            <option>Mint</option>
+            <option>Sunset</option>
+            <option>Ultra Violet</option>
+            <option>Jet Black</option>
+            <option>Bone</option>
+            <option>Navy Deep</option>
+            <option>Pas encore décidé</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="own">Tu as déjà la Royal Pop ?</label>
+        <select id="own" name="own" required>
+          <option value="">Sélectionne...</option>
+          <option>Oui, achetée le jour du drop</option>
+          <option>Oui, achetée plus tard</option>
+          <option>Non, mais je compte la prendre</option>
+          <option>Je réfléchis encore</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Autre chose ? (optionnel)</label>
+        <textarea id="message" name="message" placeholder="Une demande, une question, une idée..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Rejoindre la waitlist →</button>
+      <p class="form-note">Aucun spam. Uniquement des nouvelles du lancement.</p>
+    </form>
+
+    <div class="success" id="successBox">
+      <h3>C'est fait.</h3>
+      <p>On te contacte par WhatsApp dès l'ouverture du drop. En attendant, si tu veux en parler tout de suite :</p>
+      <a href="#" class="whatsapp-link" id="whatsappBtn" target="_blank">→ Écris-nous sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2>Questions <em>légitimes.</em></h2>
+
+  <div class="faq-item">
+    <div class="faq-q">Est-ce un produit officiel Swatch ou Audemars Piguet ? <span class="icon">+</span></div>
+    <div class="faq-a">Non. Wristed est une marque indépendante. Nous ne sommes affiliés ni à Swatch Group ni à Audemars Piguet. Nous produisons des accessoires aftermarket compatibles avec la Royal Pop — exactement comme de nombreuses marques fabriquent des bracelets pour Apple Watch sans être Apple.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Est-ce que ça abîme ma Royal Pop ? <span class="icon">+</span></div>
+    <div class="faq-a">Absolument pas. Notre système de fixation est non-invasif et totalement réversible. Il s'insère au même endroit que la lanière d'origine, sans vis ni colle. Tu peux remettre la lanière à tout moment et retrouver la configuration d'usine.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Je peux toujours la porter en montre de poche ? <span class="icon">+</span></div>
+    <div class="faq-a">Oui. La lanière d'origine reste intacte. Wristed est simplement une option supplémentaire : poignet quand tu veux, poche ou cou quand tu préfères.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Quand est le lancement ? <span class="icon">+</span></div>
+    <div class="faq-a">Nous finalisons la production du premier drop. La waitlist sert exactement à ça : ceux qui sont en liste accèdent au lancement en avant-première et nous aident à estimer le nombre de pièces à produire par couleur. La date exacte sera communiquée par WhatsApp aux membres de la waitlist.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Combien ça coûte ? <span class="icon">+</span></div>
+    <div class="faq-a">Le prix final sera entre 59€ et 89€ selon la couleur et la finition. Les membres de la waitlist ont accès à un tarif dédié sur le premier drop.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Vous livrez à l'international ? <span class="icon">+</span></div>
+    <div class="faq-a">Oui. Livraison mondiale avec suivi, gratuite au-dessus d'un certain montant. France, Suisse, Belgique, Europe, UK, USA, Japon — la Royal Pop est partout, nous aussi.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Je peux annuler la waitlist ? <span class="icon">+</span></div>
+    <div class="faq-a">Quand tu veux. S'inscrire n'est pas un achat : c'est juste un moyen d'être averti en avance et en priorité. Aucun paiement requis.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">wristed<span style="color:var(--blood)">.</span></div>
+        <p>Bracelets aftermarket pour celles et ceux qui veulent porter leur Royal Pop au poignet. Designés indépendamment, fabriqués avec soin. From pocket to wrist.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="#how">Comment ça marche</a>
+        <a href="#colors">Couleurs</a>
+        <a href="#waitlist">Waitlist</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#" id="footerWhatsapp">WhatsApp</a>
+        <a href="mailto:hello@wristed.example">Email</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      Wristed est une marque indépendante, non affiliée, sponsorisée ou approuvée par Swatch Group ou Audemars Piguet. « Royal Pop », « Royal Oak », « Swatch » et « Audemars Piguet » sont des marques déposées de leurs propriétaires respectifs. Nos produits sont des accessoires aftermarket conçus pour être compatibles avec la montre Royal Pop.
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Wristed · Tous droits réservés</div>
+      <div>Made with care · Lausanne ↔ World</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// === FAQ Accordion ===
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// === Waitlist form: build WhatsApp message and redirect ===
+// IMPORTANT: remplace WHATSAPP_NUMBER par ton numéro, format: indicatif pays + numéro, sans + ni espaces
+const WHATSAPP_NUMBER = '393331234567'; // ← À REMPLACER par ton numéro WhatsApp
+
+const form = document.getElementById('waitlistForm');
+const successBox = document.getElementById('successBox');
+const whatsappBtn = document.getElementById('whatsappBtn');
+const footerWhatsapp = document.getElementById('footerWhatsapp');
+
+footerWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Bonjour Wristed, je souhaite plus d'infos sur les bracelets pour la Royal Pop")}`;
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  const message = `🆕 NOUVELLE WAITLIST WRISTED
+
+👤 Prénom : ${data.get('name')}
+📧 Email : ${data.get('email')}
+📱 WhatsApp : ${data.get('whatsapp')}
+🎨 Couleur : ${data.get('color')}
+⌚ Royal Pop : ${data.get('own')}
+💬 Notes : ${data.get('message') || '—'}`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  whatsappBtn.href = url;
+
+  form.style.display = 'none';
+  successBox.classList.add('show');
+
+  setTimeout(() => { window.open(url, '_blank'); }, 600);
+
+  successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+
+</body>
+</html>
